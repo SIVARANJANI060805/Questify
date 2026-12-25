@@ -1,0 +1,15 @@
+# Frontend
+frontend/node_modules/
+frontend/build/
+
+# Backend (Maven / Java)
+backend/target/
+*.class
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
