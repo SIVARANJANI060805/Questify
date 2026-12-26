@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/api")
@@ -42,7 +43,7 @@ public class GameController {
         if (payload.containsKey("avatarUrl") && !payload.get("avatarUrl").isBlank()) {
             user.setAvatarUrl(payload.get("avatarUrl").trim());
         }
-        return userRepo.save(user);
+        return userRepo.save(Objects.requireNonNull(user));
     }
 
     // Fetch all quests & auto-reset completed daily missions on a new day
@@ -83,7 +84,7 @@ public class GameController {
             user.updateStreak(today);
 
             // Check & unlock achievement badges
-            long completedCount = questRepo.findAll().stream().filter(Quest::isCompleted).count();
+            long completedCount = questRepo.findAll().stream().filter(q -> q != null && q.isCompleted()).count();
             if (completedCount >= 1) user.unlockBadge("FIRST_QUEST");
             if (completedCount >= 5) user.unlockBadge("QUEST_HUNTER");
             if (user.getCurrentStreak() >= 3) user.unlockBadge("STREAK_3");
